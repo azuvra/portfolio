@@ -1,0 +1,68 @@
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: #1a1a1a; /* Fallback color */
+}
+
+body.dragging, body.dragging * {
+  cursor: grabbing !important;
+}
+
+@keyframes gradient-animation {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Fading Grid Background */
+.grid-background {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    linear-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(to right, rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+  background-size: 4rem 4rem;
+  mask-image: radial-gradient(ellipse at center, white 10%, transparent 70%);
+  z-index: 0;
+}
+
+
+@keyframes snowfall {
+  0% {
+    transform: translateY(-20px) translateX(0) rotate(0deg);
+  }
+  25% {
+    transform: translateY(25vh) translateX(calc(var(--drift) * 0.5)) rotate(calc(var(--rotation) * 90deg));
+  }
+  50% {
+    transform: translateY(50vh) translateX(calc(var(--drift) * -0.25)) rotate(calc(var(--rotation) * 180deg));
+  }
+  75% {
+    transform: translateY(75vh) translateX(calc(var(--drift) * 0.75)) rotate(calc(var(--rotation) * 270deg));
+  }
+  100% {
+    transform: translateY(105vh) translateX(var(--drift)) rotate(calc(var(--rotation) * 360deg));
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.typewriter-cursor {
+  animation: blink 0.7s step-end infinite;
+}
